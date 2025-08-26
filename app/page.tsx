@@ -1,9 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Background } from "../components/Background";
 import { Button } from "../components/Button";
-import { Header } from "../components/Header";
 import { TaskGrid } from "../components/TaskGrid";
 
 export default function Home() {
