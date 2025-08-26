@@ -25,13 +25,19 @@ export default function CreateTaskPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // await fetch("http://localhost:4000/tasks", {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify({ title, color }),
-    // });
+    const newTask = {
+      title: title,
+      color: activeColor,
+      completed: false,
+    };
 
-    // router.push("/");
+    await fetch("http://localhost:4000/tasks", {
+      method: "POST",
+      body: JSON.stringify(newTask),
+      headers: { "Content-Type": "application/json" },
+    });
+
+    router.push("/");
   };
 
   return (
@@ -57,64 +63,73 @@ export default function CreateTaskPage() {
 
           <div className="flex flex-wrap gap-4 items-center">
             <button
+              type="button"
               className={clsx(
-                "w-[52px] h-[52px] bg-red-500 rounded-full",
+                "w-[52px] h-[52px] bg-red-500 rounded-full cursor-pointer",
                 activeColor === "red" && "border border-white"
               )}
               onClick={() => setActiveColor("red")}
             />
             <button
+              type="button"
               className={clsx(
-                "w-[52px] h-[52px] bg-orange-500 rounded-full",
+                "w-[52px] h-[52px] bg-orange-500 rounded-full cursor-pointer",
                 activeColor === "orange" && "border border-white"
               )}
               onClick={() => setActiveColor("orange")}
             />
             <button
+              type="button"
               className={clsx(
-                "w-[52px] h-[52px] bg-yellow-500 rounded-full",
+                "w-[52px] h-[52px] bg-yellow-500 rounded-full cursor-pointer",
                 activeColor === "yellow" && "border border-white"
               )}
               onClick={() => setActiveColor("yellow")}
             />
             <button
+              type="button"
               className={clsx(
-                "w-[52px] h-[52px] bg-green-500 rounded-full",
+                "w-[52px] h-[52px] bg-green-500 rounded-full cursor-pointer",
                 activeColor === "green" && "border border-white"
               )}
               onClick={() => setActiveColor("green")}
             />
             <button
+              type="button"
               className={clsx(
-                "w-[52px] h-[52px] bg-blue-500 rounded-full",
+                "w-[52px] h-[52px] bg-blue-500 rounded-full cursor-pointer",
                 activeColor === "blue" && "border border-white"
               )}
               onClick={() => setActiveColor("blue")}
             />
             <button
+              type="button"
               className={clsx(
-                "w-[52px] h-[52px] bg-indigo-500 rounded-full",
+                "w-[52px] h-[52px] bg-indigo-500 rounded-full cursor-pointer",
                 activeColor === "indigo" && "border border-white"
               )}
               onClick={() => setActiveColor("indigo")}
             />
             <button
+              type="button"
               className={clsx(
-                "w-[52px] h-[52px] bg-purple-500 rounded-full",
+                "w-[52px] h-[52px] bg-purple-500 rounded-full cursor-pointer",
                 activeColor === "purple" && "border border-white"
               )}
               onClick={() => setActiveColor("purple")}
             />
             <button
+              type="button"
               className={clsx(
-                "w-[52px] h-[52px] bg-pink-500 rounded-full",
+                "w-[52px] h-[52px] bg-pink-500 rounded-full cursor-pointer",
                 activeColor === "pink" && "border border-white"
               )}
               onClick={() => setActiveColor("pink")}
             />
             <button
+              type="button"
               className={clsx(
-                "w-[52px] h-[52px] bg-yellow-800 rounded-full",
+                "w-[52px] h-[52px] bg-yellow-800 rounded-full cursor-pointer",
                 activeColor === "brown" && "border border-white"
               )}
               onClick={() => setActiveColor("brown")}
@@ -122,7 +137,9 @@ export default function CreateTaskPage() {
           </div>
         </label>
 
-        <Button className="w-full! mt-9">Add Task</Button>
+        <Button type="submit" className="w-full! mt-9">
+          Add Task
+        </Button>
       </form>
     </div>
   );

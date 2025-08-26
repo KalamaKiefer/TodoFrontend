@@ -1,11 +1,19 @@
 import clsx from "clsx";
 import { PlusIcon } from "../icons/Plus";
+import { CheckmarkIcon } from "@/icons/Checkmark";
+
+type IconType = "plus" | "check";
+
+export interface ButtonProps extends React.ComponentPropsWithoutRef<"button"> {
+  icon?: IconType;
+}
 
 export const Button = ({
+  icon = "plus",
   children,
   className,
   ...props
-}: React.ComponentPropsWithoutRef<"button">) => {
+}: ButtonProps) => {
   return (
     <button
       className={clsx(
@@ -15,7 +23,7 @@ export const Button = ({
       {...props}
     >
       <p className="text-lightGray text-[14px] font-bold">{children}</p>
-      <PlusIcon />
+      {icon === "plus" ? <PlusIcon /> : <CheckmarkIcon />}
     </button>
   );
 };

@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Todo App Frontend
 
-## Getting Started
+This is the frontend of a Todo List application built with Next.js (App Router), TypeScript, and Tailwind CSS. Users can view, create, edit, complete, and delete tasks.
 
-First, run the development server:
+Features
 
-```bash
+Home view showing all tasks
+
+Task summary: total tasks & completed tasks
+
+Create and edit tasks with title & color
+
+Mark tasks as completed/uncompleted
+
+Delete tasks with confirmation
+
+Responsive design using Tailwind CSS
+
+Prerequisites
+
+Node.js v18+
+
+npm or yarn
+
+Backend API running (Express + Prisma + MySQL)
+
+Make sure the backend is running and accessible at the endpoint specified in your frontend fetch calls (default: http://localhost:4000/tasks).
+
+Setup
+
+Clone the repository
+
+git clone <frontend-repo-url>
+cd todo-frontend
+
+Install dependencies
+
+npm install
+
+# or
+
+yarn install
+
+Run the development server
+
 npm run dev
+
 # or
+
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
+to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Folder Structure
+/components - Reusable UI components (TaskGrid, TaskCard, etc.)
+/app - Next.js App Router pages
+/lib - Types
+/styles - Tailwind CSS styles and configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Scripts
+Script Description
+dev Starts the development server
+build Builds the production version
+start Runs the built production app
 
-## Learn More
+Notes
 
-To learn more about Next.js, take a look at the following resources:
+Tailwind CSS is used for all styling.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Fetch requests are made to the backend API. Make sure the backend is running before starting the frontend.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Task updates and deletes trigger state updates in the frontend automatically in Home page.

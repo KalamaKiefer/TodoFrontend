@@ -3,30 +3,18 @@ import { ClipboardIcon } from "../icons/Clipboard";
 import { Task } from "@/lib/types";
 import { TaskCard } from "./TaskCard";
 
-export const TaskGrid = ({
-  className,
-}: React.ComponentPropsWithoutRef<"div">) => {
-  const tasks: Array<Task> = [
-    {
-      id: "1",
-      color: "red",
-      completed: false,
-      title: "Test 1",
-    },
-    {
-      id: "2",
-      color: "red",
-      completed: false,
-      title: "Test 2",
-    },
-    {
-      id: "3",
-      color: "red",
-      completed: true,
-      title: "Test 3",
-    },
-  ];
+export interface TaskGridProps extends React.ComponentPropsWithoutRef<"div"> {
+  tasks: Array<Task>;
+  handleDelete: (id: string) => Promise<void>;
+  handleComplete: (id: string) => Promise<void>;
+}
 
+export const TaskGrid = ({
+  tasks,
+  handleDelete,
+  handleComplete,
+  className,
+}: TaskGridProps) => {
   const completed = tasks.filter((task) => task.completed).length;
 
   return (
@@ -70,6 +58,8 @@ export const TaskGrid = ({
               color={task.color}
               completed={task.completed}
               title={task.title}
+              handleComplete={handleComplete}
+              onDelete={handleDelete}
             />
           ))}
         </div>
